@@ -1,190 +1,219 @@
-# 🏠 House Price Prediction using Linear Regression
+# 🏠 House Price Prediction Using Linear Regression
 
 ## 📌 Project Overview
 
-This project implements a **House Price Prediction Model using Linear Regression** with Python and Scikit-learn.
+This project implements a **House Price Prediction Model using Linear Regression** and evaluates its performance using **5-Fold Cross-Validation**.
 
-The project uses a housing dataset to predict house prices based on the area of the house. It also evaluates model performance using **5-Fold Cross-Validation** to understand prediction error, model consistency, and stability across different data splits.
+The primary objective is to predict house prices based on the area of the property and evaluate the consistency and stability of the model across different validation folds.
 
-The project includes data preprocessing, model development, performance evaluation, visualization, and cross-validation analysis using a structured Jupyter Notebook workflow.
+The project also calculates important regression evaluation metrics and visualizes the distribution of RMSE values to understand model performance.
 
 ## 🎯 Objectives
 
-- Build a house price prediction model using Linear Regression.
-- Load and analyze the housing dataset.
-- Perform data inspection and cleaning.
-- Handle missing values using preprocessing techniques.
-- Split the dataset into training and testing sets.
-- Implement a Linear Regression pipeline.
-- Evaluate the model using 5-Fold Cross-Validation.
+- Load and preprocess the housing dataset.
+- Perform data inspection and handle missing values.
+- Build a Linear Regression model using Scikit-learn.
+- Implement a preprocessing pipeline using SimpleImputer.
+- Apply 5-Fold Cross-Validation.
 - Calculate RMSE for each validation fold.
-- Analyze mean, standard deviation, and variance of RMSE.
+- Measure model variation using mean, standard deviation, variance, and coefficient of variation.
 - Visualize RMSE distribution across folds.
-- Interpret model stability and evaluate final test performance.
-
-## ⚙️ Core Functionalities
-
-### 1. Dataset Loading and Inspection
-- Load the housing dataset using Pandas.
-- Display the first five records.
-- Check dataset dimensions, column names, and data types.
-- Identify missing values and duplicate records.
-
-### 2. Data Cleaning and Preprocessing
-- Select relevant input and target columns.
-- Convert area and price columns into numeric format.
-- Handle invalid and missing values.
-- Remove records with missing target values.
-- Use median imputation for missing input values.
-
-### 3. Feature and Target Selection
-- **Input Feature (X):** Area
-- **Target Variable (y):** Price
-
-### 4. Train-Test Splitting
-- Split the dataset into training and testing sets.
-- Use 80% of the data for training.
-- Use 20% of the data for testing.
-- Apply a fixed random state for reproducibility.
-
-### 5. Linear Regression Pipeline
-- Implement Linear Regression using Scikit-learn.
-- Combine missing-value imputation and model training in a Pipeline.
-- Maintain consistent preprocessing during cross-validation.
-- Prevent data leakage between validation folds.
-
-### 6. 5-Fold Cross-Validation
-- Apply K-Fold Cross-Validation with 5 folds.
-- Train the model on four folds and validate on the remaining fold.
-- Repeat the process five times.
-- Capture RMSE values for all five validation folds.
-
-### 7. Model Performance and Variance Analysis
-Calculate the following statistical measures:
-
-- **Mean RMSE:** Average prediction error across five folds.
-- **Standard Deviation:** Measures variation in RMSE values.
-- **Variance:** Measures the spread of RMSE values.
-- **Coefficient of Variation:** Measures relative variation in RMSE.
-
-### 8. Data Visualization
-- Bar chart showing RMSE across five folds.
-- Mean RMSE reference line.
-- Box plot showing RMSE distribution and spread.
-- Actual vs Predicted House Prices scatter plot.
-- Reference line for perfect predictions.
-
-### 9. Final Model Evaluation
-Evaluate the trained model on the separate test dataset using:
-
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
-### 10. Model Stability Interpretation
-- Compare RMSE values across different folds.
-- Identify consistency in model performance.
-- Interpret standard deviation and variance.
-- Generate an automatic stability interpretation.
-- Summarize cross-validation and test performance.
+- Evaluate final model performance using MAE, MSE, RMSE, and R².
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
-| Jupyter Notebook | Development environment |
-| Pandas | Data loading and manipulation |
+| Pandas | Data manipulation and preprocessing |
 | NumPy | Numerical calculations |
 | Matplotlib | Data visualization |
 | Scikit-learn | Machine learning and model evaluation |
+| Jupyter Notebook | Development and experimentation |
 
 ## 📂 Project Structure
 
 ```text
 House-Price-Prediction/
 │
-├── house_price_prediction_5fold_cv.ipynb
 ├── Housing.csv
-└── README.md
+├── house_price_prediction_5fold_cv_updated.ipynb
+├── README.md
+└── requirements.txt
 ```
 
-## 🚀 Installation and Execution
+## 📊 Dataset Description
+
+**Dataset:** Housing.csv
+
+The project uses the following columns:
+
+| Column | Description |
+|---|---|
+| area | Area of the house (input feature) |
+| price | Price of the house (target variable) |
+
+- Independent Variable (X): `area`
+- Dependent Variable (y): `price`
+
+The selected columns are converted into numeric values. Missing target values are removed, while missing feature values are handled using median imputation within the ML pipeline.
+
+## ⚙️ Project Workflow
+
+### 1. Data Loading and Inspection
+- Load the housing dataset using Pandas.
+- Inspect dataset dimensions and data types.
+- Identify missing values and duplicate records.
+- Validate the required columns.
+
+### 2. Data Preprocessing
+- Convert selected columns into numeric format.
+- Handle invalid and infinite values.
+- Remove records with missing target values.
+- Handle missing feature values using SimpleImputer.
+
+### 3. Train-Test Split
+
+The dataset is divided into:
+
+- 80% Training Data
+- 20% Testing Data
+
+A fixed random state ensures reproducibility.
+
+### 4. Linear Regression Pipeline
+
+The machine learning pipeline consists of:
+
+1. SimpleImputer with median strategy.
+2. LinearRegression model.
+
+Using a pipeline ensures that preprocessing is performed correctly within each cross-validation fold.
+
+### 5. 5-Fold Cross-Validation
+
+K-Fold Cross-Validation divides the training dataset into five subsets.
+
+- Four folds are used for training.
+- One fold is used for validation.
+- The process repeats five times.
+- Each fold is used once for validation.
+
+The RMSE value is captured for every fold.
+
+### 6. Cross-Validation Statistics
+
+The following statistical measures are calculated:
+
+| Metric | Purpose |
+|---|---|
+| Mean RMSE | Average prediction error across folds |
+| Standard Deviation | Measures variation in RMSE |
+| Variance | Measures spread of RMSE values |
+| Coefficient of Variation | Measures relative variation in RMSE |
+
+### 7. Data Visualization
+
+The notebook generates:
+
+- Bar chart showing RMSE values across five folds.
+- Mean RMSE reference line.
+- Box plot showing the distribution and spread of RMSE.
+
+### 8. Model Evaluation
+
+The final Linear Regression model is trained using the complete training dataset and evaluated on the separate test dataset.
+
+Evaluation metrics:
+
+- **MAE:** Mean Absolute Error
+- **MSE:** Mean Squared Error
+- **RMSE:** Root Mean Squared Error
+- **R² Score:** Coefficient of Determination
+
+## 📈 Understanding Model Stability
+
+Model stability is evaluated using the variation in RMSE across the five validation folds.
+
+- Lower standard deviation indicates more consistent errors.
+- Lower variance indicates less spread in RMSE values.
+- Lower coefficient of variation indicates lower relative variation.
+
+A smaller variation suggests that the model performs more consistently across different data splits.
+
+**Note:** Model stability and prediction accuracy are different. A model can be stable without necessarily having high predictive accuracy.
+
+## 🚀 How to Run the Project
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/your-username/House-Price-Prediction.git
 ```
 
-### Step 2: Navigate to the Project Folder
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd House-Price-Prediction
 ```
 
-### Step 3: Install Required Libraries
+### Step 3: Install Dependencies
 
 ```bash
-pip install pandas numpy matplotlib scikit-learn jupyter
+pip install -r requirements.txt
 ```
 
 ### Step 4: Add the Dataset
 
-Place the `Housing.csv` file in the same directory as the Jupyter Notebook.
+Place `Housing.csv` in the project directory.
 
-### Step 5: Launch Jupyter Notebook
+### Step 5: Open Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-### Step 6: Run the Project
+Open `house_price_prediction_5fold_cv_updated.ipynb` and execute all cells sequentially.
 
-Open `house_price_prediction_5fold_cv.ipynb` and execute the notebook cells sequentially using **Run All**.
+## 📦 Requirements
 
-## 📊 Model Evaluation
+Create a `requirements.txt` file containing:
 
-The project evaluates the model using two approaches:
+```text
+numpy
+pandas
+matplotlib
+scikit-learn
+jupyter
+```
 
-**Cross-Validation Evaluation**
-- RMSE for each of the five folds.
-- Mean RMSE.
-- Standard deviation.
-- Variance.
-- Coefficient of variation.
+## 💡 Key Learning Outcomes
 
-**Test Set Evaluation**
-- MAE
-- MSE
-- RMSE
-- R² Score
-
-These metrics help understand both prediction accuracy and consistency across different data splits.
-
-## 📈 Expected Outcomes
-
-- A trained Linear Regression model for house price prediction.
-- Predicted house prices based on area.
-- RMSE values for all five cross-validation folds.
-- Statistical analysis of RMSE distribution.
-- Visual representation of model performance.
-- An interpretation of model stability.
-- Final evaluation results on unseen test data.
+- Understanding Linear Regression.
+- Implementing machine learning pipelines.
+- Handling missing data using median imputation.
+- Understanding K-Fold Cross-Validation.
+- Evaluating regression models using multiple metrics.
+- Calculating statistical variance and standard deviation.
+- Visualizing model performance.
+- Understanding model stability and generalization.
 
 ## 🔮 Future Improvements
 
-- Include additional features such as bedrooms, bathrooms, and location.
+- Include additional features such as bedrooms, bathrooms, and furnishing status.
 - Experiment with multiple regression algorithms.
-- Perform feature selection and engineering.
-- Compare model performance using different evaluation metrics.
-- Apply hyperparameter tuning where applicable.
+- Compare Linear Regression with Decision Tree and Random Forest.
+- Perform feature engineering.
+- Improve predictive performance through hyperparameter tuning.
 
-## 👨‍💻 Author
-Payal Sune
-Developed as a Machine Learning project to practice regression, data preprocessing, model evaluation, and cross-validation techniques.
+## 👩‍💻 Author
+
+**Payal Sune**
+
+B.Tech – Industrial Internet of Things
+
+GitHub: [payal03032005](https://github.com/payal03032005)
 
 ---
 
-**Key Focus:** Linear Regression, House Price Prediction, 5-Fold Cross-Validation, RMSE Analysis, Variance, and Model Stability.
+⭐ If you find this project useful, consider giving the repository a star!
